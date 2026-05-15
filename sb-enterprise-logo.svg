@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">SB Enterprise Hardware Shop</title>
+  <desc id="desc">Circular metal red logo with SB Enterprise text, crossed tools, flame, and gear ring.</desc>
+  <defs>
+    <radialGradient id="bg" cx="48%" cy="42%" r="64%">
+      <stop offset="0%" stop-color="#3a3d42"/>
+      <stop offset="58%" stop-color="#1e2024"/>
+      <stop offset="100%" stop-color="#070809"/>
+    </radialGradient>
+    <radialGradient id="core" cx="46%" cy="36%" r="58%">
+      <stop offset="0%" stop-color="#252b31"/>
+      <stop offset="58%" stop-color="#101418"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="16%" x2="84%" y1="10%" y2="92%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="18%" stop-color="#b7bcc2"/>
+      <stop offset="45%" stop-color="#f1f3f4"/>
+      <stop offset="68%" stop-color="#777d85"/>
+      <stop offset="100%" stop-color="#e7e9eb"/>
+    </linearGradient>
+    <linearGradient id="red" x1="20%" x2="80%" y1="4%" y2="96%">
+      <stop offset="0%" stop-color="#ff7a35"/>
+      <stop offset="45%" stop-color="#f02a17"/>
+      <stop offset="100%" stop-color="#8d0808"/>
+    </linearGradient>
+    <linearGradient id="blueRing" x1="15%" x2="90%" y1="20%" y2="80%">
+      <stop offset="0%" stop-color="#54b7e4"/>
+      <stop offset="52%" stop-color="#116a93"/>
+      <stop offset="100%" stop-color="#062b45"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="42" fill="#171717"/>
+  <circle cx="250" cy="245" r="206" fill="url(#bg)" stroke="#050506" stroke-width="18"/>
+  <circle cx="250" cy="245" r="135" fill="#050607" filter="url(#shadow)"/>
+
+  <g transform="translate(250 245)" filter="url(#shadow)">
+    <g fill="url(#steel)">
+      <path d="M-19-164h38l7 25a132 132 0 0 1 31 8l20-15 33 19-5 25a142 142 0 0 1 23 23l25-5 19 33-15 20a135 135 0 0 1 8 31l25 7v38l-25 7a134 134 0 0 1-8 31l15 20-19 33-25-5a142 142 0 0 1-23 23l5 25-33 19-20-15a132 132 0 0 1-31 8l-7 25h-38l-7-25a132 132 0 0 1-31-8l-20 15-33-19 5-25a142 142 0 0 1-23-23l-25 5-19-33 15-20a134 134 0 0 1-8-31l-25-7V7l25-7a135 135 0 0 1 8-31l-15-20 19-33 25 5a142 142 0 0 1 23-23l-5-25 33-19 20 15a132 132 0 0 1 31-8z" opacity="0.9"/>
+      <circle r="133" fill="#090b0d"/>
+    </g>
+    <circle r="119" fill="none" stroke="url(#blueRing)" stroke-width="8"/>
+    <circle r="105" fill="url(#core)" stroke="#9ca3aa" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(250 245)" filter="url(#shadow)">
+    <path d="M-11 25c-8-31 25-39 9-78 25 20 20 43 19 56 12-18 14-31 8-49 34 28 45 62 23 93-11 16-27 24-48 24-25 0-47-14-55-35-7-20 0-41 21-59-1 18 6 34 23 48z" fill="url(#red)"/>
+    <path d="M-64-42 60 82l22-22L-42-64a35 35 0 0 1-45-43l28 28 21-21-28-28a35 35 0 0 1 43 45z" fill="url(#steel)" stroke="#4b4f55" stroke-width="4"/>
+    <path d="M66-72 88-50 36 2 15-19z" fill="url(#steel)" stroke="#4b4f55" stroke-width="4"/>
+    <path d="M87-52 111-28l18-18-24-24z" fill="url(#steel)" stroke="#4b4f55" stroke-width="4"/>
+    <path d="M-41 80 54-15l21 21-95 95a34 34 0 0 1-44 38l28-28-21-21-28 28a34 34 0 0 1 44-38z" fill="url(#steel)" stroke="#4b4f55" stroke-width="4"/>
+  </g>
+
+  <g text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" filter="url(#textShadow)">
+    <text x="250" y="210" fill="#f4f5f6" stroke="#6f747b" stroke-width="2" font-size="56">SB</text>
+    <rect x="145" y="270" width="210" height="34" rx="3" fill="#1b1f24" stroke="#b9bec4" stroke-width="3"/>
+    <text x="250" y="296" fill="#f4f5f6" stroke="#5d6268" stroke-width="1" font-size="25">ENTERPRISE</text>
+    <text x="250" y="374" fill="#d7d9dc" stroke="#5b6067" stroke-width="2" font-size="27" transform="rotate(-3 250 374)">HARDWARE SHOP</text>
+  </g>
+
+  <circle cx="390" cy="386" r="50" fill="#0a0b0c" stroke="#202326" stroke-width="7" filter="url(#shadow)"/>
+  <path d="M388 354a32 32 0 1 0 26 51l-12-11a16 16 0 1 1-13-25v18h34v-34h-18v12a32 32 0 0 0-17-11z" fill="#f2f2f2"/>
+</svg>

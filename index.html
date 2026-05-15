@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB ENTERPRISE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-locked">
+  <section class="login-gate" id="loginGate" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <div class="login-logo">
+        <img src="assets/site-logo.png" alt="SB ENTERPRISE logo">
+      </div>
+      <div>
+        <p class="eyebrow">Secure access</p>
+        <h1 id="loginTitle">SB ENTERPRISE</h1>
+      </div>
+      <label class="login-field">
+        <span>Username</span>
+        <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+      </label>
+      <label class="login-field">
+        <span>Password</span>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <div class="login-actions">
+        <button class="primary-btn login-submit" type="submit">Enter website</button>
+        <button class="secondary-btn login-submit" id="guestDashboardBtn" type="button">Dashboard</button>
+      </div>
+    </form>
+  </section>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="assets/site-logo.png" alt="SB ENTERPRISE logo">
+        </div>
+        <div>
+          <h1>SB ENTERPRISE</h1>
+          <p>Hardware shop ledger</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-view="items">Item Master</button>
+        <button class="nav-link" data-view="customers">Customers</button>
+        <button class="nav-link" data-view="suppliers">Suppliers</button>
+        <button class="nav-link" data-view="purchases">Purchases</button>
+        <button class="nav-link" data-view="sales">Sales</button>
+        <button class="nav-link" data-view="returns">Sales Returns</button>
+        <button class="nav-link" data-view="payments">Payments</button>
+        <button class="nav-link" data-view="expenses">Daily Expenses</button>
+        <button class="nav-link" data-view="ledgers">Ledgers</button>
+        <button class="nav-link" data-view="reports">Reports</button>
+        <button class="nav-link" data-view="backup">Backup</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+        <div>
+          <p class="eyebrow">LocalStorage only</p>
+          <h2 id="viewTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-meta">
+          <span id="lastSaved">Ready</span>
+          <button class="secondary-btn logout-btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="metrics-grid" id="dashboardMetrics"></div>
+        <div class="content-grid two-col dashboard-charts">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Graph</p>
+                <h3>Sales trend</h3>
+              </div>
+            </div>
+            <div id="chartSalesTrend" class="chart-box"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Graph</p>
+                <h3>Payment split</h3>
+              </div>
+            </div>
+            <div id="chartPaymentSplit" class="chart-box"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Graph</p>
+                <h3>Stock value by category</h3>
+              </div>
+            </div>
+            <div id="chartStockCategory" class="chart-box"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Graph</p>
+                <h3>Party balances</h3>
+              </div>
+            </div>
+            <div id="chartPartyBalances" class="chart-box"></div>
+          </section>
+        </div>
+        <div class="content-grid two-col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Alerts</p>
+                <h3>Low stock</h3>
+              </div>
+            </div>
+            <div id="dashboardLowStock"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Activity</p>
+                <h3>Recent transactions</h3>
+              </div>
+            </div>
+            <div id="dashboardRecent"></div>
+          </section>
+        </div>
+        <div class="content-grid two-col dashboard-extra">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h3>Sales / stock updates</h3>
+              </div>
+            </div>
+            <div id="dashboardTodaySales"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Payments</p>
+                <h3>Cash and bank dashboard</h3>
+              </div>
+            </div>
+            <div id="dashboardPaymentMix" class="summary-strip"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Parties</p>
+                <h3>Current balances</h3>
+              </div>
+            </div>
+            <div id="dashboardPartyBalances"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Items</p>
+                <h3>Top item movement</h3>
+              </div>
+            </div>
+            <div id="dashboardTopItems"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-items">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Master data</p>
+              <h3>Item Master</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="itemSearch" type="search" placeholder="Search items">
+              <button class="secondary-btn" id="itemsCsvBtn">CSV</button>
+              <button class="primary-btn" id="addItemBtn">Add item</button>
+            </div>
+          </div>
+          <div id="itemsTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-customers">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Party master</p>
+              <h3>Customers</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="customerSearch" type="search" placeholder="Search customers">
+              <button class="secondary-btn" id="customersCsvBtn">CSV</button>
+              <button class="primary-btn" id="addCustomerBtn">Add customer</button>
+            </div>
+          </div>
+          <div id="customersTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-suppliers">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Party master</p>
+              <h3>Suppliers / Wholesalers</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="supplierSearch" type="search" placeholder="Search suppliers">
+              <button class="secondary-btn" id="suppliersCsvBtn">CSV</button>
+              <button class="primary-btn" id="addSupplierBtn">Add supplier</button>
+            </div>
+          </div>
+          <div id="suppliersTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-purchases">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Stock in</p>
+              <h3>Purchase Module</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="purchaseSearch" type="search" placeholder="Search purchases">
+              <button class="secondary-btn" id="purchasesCsvBtn">CSV</button>
+              <button class="primary-btn" id="addPurchaseBtn">New purchase</button>
+            </div>
+          </div>
+          <div id="purchasesTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-sales">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Stock out</p>
+              <h3>Sales / Stock Update</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="saleSearch" type="search" placeholder="Search sales">
+              <button class="secondary-btn" id="salesCsvBtn">CSV</button>
+              <button class="primary-btn" id="addSaleBtn">Update sale</button>
+            </div>
+          </div>
+          <div id="salesTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-returns">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Stock in</p>
+              <h3>Customer Returns</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="returnSearch" type="search" placeholder="Search returns">
+              <button class="secondary-btn" id="returnsCsvBtn">CSV</button>
+              <button class="primary-btn" id="addReturnBtn">New return</button>
+            </div>
+          </div>
+          <div id="returnsTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-payments">
+        <div class="content-grid two-col">
+          <section class="panel">
+            <div class="panel-header">
+            <div>
+              <p class="eyebrow">Receivables</p>
+              <h3>Customer payments</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="customerPaymentSearch" type="search" placeholder="Search payments">
+              <button class="secondary-btn" id="customerPaymentsCsvBtn">CSV</button>
+              <button class="primary-btn" id="addCustomerPaymentBtn">Receive</button>
+            </div>
+          </div>
+          <div id="customerPaymentsTable"></div>
+        </section>
+          <section class="panel">
+            <div class="panel-header">
+            <div>
+              <p class="eyebrow">Payables</p>
+              <h3>Supplier payments</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="supplierPaymentSearch" type="search" placeholder="Search payments">
+              <button class="secondary-btn" id="supplierPaymentsCsvBtn">CSV</button>
+              <button class="primary-btn" id="addSupplierPaymentBtn">Pay</button>
+            </div>
+          </div>
+          <div id="supplierPaymentsTable"></div>
+        </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-expenses">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Daily costs</p>
+              <h3>Daily Expenses</h3>
+            </div>
+            <div class="toolbar">
+              <input class="search-input" id="expenseSearch" type="search" placeholder="Search expenses">
+              <button class="secondary-btn" id="expensesCsvBtn">CSV</button>
+              <button class="primary-btn" id="addExpenseBtn">Add expense</button>
+            </div>
+          </div>
+          <div id="expensesTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-ledgers">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Running balances</p>
+              <h3>Ledger System</h3>
+            </div>
+            <div class="toolbar">
+              <select id="ledgerType">
+                <option value="customer">Customer ledger</option>
+                <option value="supplier">Supplier ledger</option>
+              </select>
+              <select id="ledgerParty"></select>
+              <input class="search-input" id="ledgerSearch" type="search" placeholder="Search ledger">
+              <button class="secondary-btn" id="ledgerPrintBtn">Print</button>
+              <button class="secondary-btn" id="ledgerCsvBtn">CSV</button>
+            </div>
+          </div>
+          <div id="ledgerSummary" class="summary-strip"></div>
+          <div id="ledgerTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Filters and exports</p>
+              <h3>Reports</h3>
+            </div>
+            <div class="toolbar report-toolbar">
+              <select id="reportType">
+                <option value="dailySales">Daily sales</option>
+                <option value="salesReturnReport">Sales return report</option>
+                <option value="monthlySales">Monthly sales</option>
+                <option value="itemWiseSales">Item-wise sales</option>
+                <option value="customerWiseSales">Customer-wise sales</option>
+                <option value="purchaseReport">Purchase report</option>
+                <option value="supplierWisePurchase">Supplier-wise purchase</option>
+                <option value="stockReport">Stock report</option>
+                <option value="lowStockReport">Low stock report</option>
+                <option value="profitLossReport">Profit/loss report</option>
+                <option value="customerOutstanding">Customer outstanding</option>
+                <option value="supplierOutstanding">Supplier outstanding</option>
+                <option value="dailyCashReport">Daily cash report</option>
+                <option value="onlinePaymentReport">Online payment report</option>
+                <option value="expenseReport">Expense report</option>
+                <option value="ledgerReport">Ledger report</option>
+              </select>
+              <input id="reportFrom" type="date" aria-label="From date">
+              <input id="reportTo" type="date" aria-label="To date">
+              <input class="search-input" id="reportSearch" type="search" placeholder="Search report">
+              <button class="secondary-btn" id="reportPrintBtn">Print</button>
+              <button class="secondary-btn" id="reportCsvBtn">CSV</button>
+            </div>
+          </div>
+          <div id="reportSummary" class="summary-strip"></div>
+          <div id="reportTable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="content-grid two-col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Backup</p>
+                <h3>JSON import / export</h3>
+              </div>
+            </div>
+            <div class="backup-actions">
+              <button class="primary-btn" id="exportJsonBtn">Export all data JSON</button>
+              <label class="file-label">
+                Import JSON backup
+                <input id="importJsonInput" type="file" accept="application/json,.json">
+              </label>
+              <button class="danger-btn" id="clearDataBtn">Clear all data</button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">CSV</p>
+                <h3>Export tables</h3>
+              </div>
+            </div>
+            <div class="backup-actions">
+              <select id="backupCsvTable">
+                <option value="items">Items</option>
+                <option value="customers">Customers</option>
+                <option value="suppliers">Suppliers</option>
+                <option value="purchases">Purchases</option>
+                <option value="sales">Sales</option>
+                <option value="customerReturns">Customer returns</option>
+                <option value="customerPayments">Customer payments</option>
+                <option value="supplierPayments">Supplier payments</option>
+                <option value="expenses">Expenses</option>
+                <option value="customerLedger">Customer ledger</option>
+                <option value="supplierLedger">Supplier ledger</option>
+                <option value="stockMovements">Stock movements</option>
+              </select>
+              <button class="secondary-btn" id="backupCsvBtn">Export selected CSV</button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">CSV</p>
+                <h3>Import CSV</h3>
+              </div>
+            </div>
+            <div class="backup-actions import-actions">
+              <select id="csvImportTable">
+                <option value="items">Items</option>
+                <option value="customers">Customers</option>
+                <option value="suppliers">Suppliers</option>
+              </select>
+              <input id="csvImportUrl" type="url" value="https://docs.google.com/spreadsheets/d/e/2PACX-1vSuul4XlmrbdxF3GPY7cvOmO4GdZXIhfWaXYlgM-B791DL9OoVGKJvBtSABcNPd7CaBbK81hSISM7l3/pub?output=csv">
+              <button class="secondary-btn" id="importCsvUrlBtn">Import URL</button>
+              <label class="file-label">
+                Import CSV file
+                <input id="importCsvFileInput" type="file" accept=".csv,text/csv">
+              </label>
+              <p class="import-status" id="csvImportStatus"></p>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Google Sheet</p>
+                <h3>Sheet database sync</h3>
+              </div>
+            </div>
+            <div class="backup-actions import-actions">
+              <input id="sheetSyncUrl" type="url" value="https://script.google.com/macros/s/AKfycbyAZ3Vgn-SgM18zzbWNZH3PXPxQQKs15zqE-BVAeHSbr_PqwnPxc7CjYk8DtKh2jDOjFA/exec" placeholder="Paste Apps Script Web App URL">
+              <button class="secondary-btn" id="saveSheetSyncUrlBtn">Save URL</button>
+              <button class="secondary-btn" id="pullSheetBtn">Pull from sheet</button>
+              <button class="primary-btn" id="pushSheetBtn">Push to sheet</button>
+              <label class="check-label">
+                <input id="autoSheetSync" type="checkbox">
+                Auto push changes
+              </label>
+              <p class="import-status" id="sheetSyncStatus"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <footer class="app-footer">
+        <span>Created by</span>
+        <a href="https://www.ashishalamkabir.com" target="_blank" rel="noopener noreferrer">ASHISH ALAM KABIR</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Form</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close">X</button>
+      </div>
+      <form id="modalForm" class="modal-form"></form>
+    </section>
+  </div>
+
+  <div id="printArea" class="print-area"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
